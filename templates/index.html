@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+
+    <h1>
+        🛡️ URL Security Scanner
+    </h1>
+
+    <form method="POST">
+
+        <input
+
+            type="text"
+
+            name="url"
+
+            placeholder="Enter URL (https://example.com)"
+
+            required
+
+        >
+
+        <button type="submit">
+
+            🔍 Scan URL
+
+        </button>
+
+    </form>
+
+</div>
+
+<br>
+
+<div class="stats">
+
+    <div class="stat-card">
+
+        <h2>
+            AI Powered
+        </h2>
+
+        <p>
+            Logistic Regression + TF-IDF
+        </p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h2>
+            4 Classes
+        </h2>
+
+        <p>
+            Benign, Phishing, Malware, Defacement
+        </p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h2>
+            Threat Intel
+        </h2>
+
+        <p>
+            WHOIS + VirusTotal
+        </p>
+
+    </div>
+
+</div>
+
+<br>
+
+<div class="card">
+
+    <h2>
+        Detection Capabilities
+    </h2>
+
+    <ul>
+
+        <li>
+            Detects phishing websites
+        </li>
+
+        <li>
+            Detects malware URLs
+        </li>
+
+        <li>
+            Detects defaced websites
+        </li>
+
+        <li>
+            Calculates URL risk score
+        </li>
+
+        <li>
+            Provides WHOIS information
+        </li>
+
+        <li>
+            Generates PDF reports
+        </li>
+
+        <li>
+            Tracks scan history
+        </li>
+
+    </ul>
+
+</div>
+
+{% endblock %}

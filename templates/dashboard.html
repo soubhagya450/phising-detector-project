@@ -1,0 +1,243 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>
+    📊 Security Dashboard
+</h1>
+
+<!-- MAIN STATS -->
+
+<div class="stats">
+
+    <div class="stat-card">
+
+        <h2>
+            {{ total_scans }}
+        </h2>
+
+        <p>
+            Total Scans
+        </p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h2>
+            {{ benign_urls }}
+        </h2>
+
+        <p>
+            Benign
+        </p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h2>
+            {{ phishing_urls }}
+        </h2>
+
+        <p>
+            Phishing
+        </p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h2>
+            {{ malware_urls }}
+        </h2>
+
+        <p>
+            Malware
+        </p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h2>
+            {{ defacement_urls }}
+        </h2>
+
+        <p>
+            Defacement
+        </p>
+
+    </div>
+
+</div>
+
+<br>
+
+<!-- ADVANCED STATS -->
+
+<div class="stats">
+
+    <div class="stat-card">
+
+        <h2>
+            {{ average_risk }}
+        </h2>
+
+        <p>
+            Average Risk
+        </p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h2>
+            {{ highest_risk }}
+        </h2>
+
+        <p>
+            Highest Risk
+        </p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h2>
+            {{ today_scans }}
+        </h2>
+
+        <p>
+            Today's Scans
+        </p>
+
+    </div>
+
+</div>
+
+<br>
+
+<br>
+
+<!-- ACTION BUTTONS -->
+
+<a href="/export/csv">
+
+    <button>
+
+        Export CSV
+
+    </button>
+
+</a>
+
+<a href="/export/pdf">
+
+    <button>
+
+        Export PDF
+
+    </button>
+
+</a>
+
+<a href="/clear">
+
+    <button class="danger-btn">
+
+        Clear History
+
+    </button>
+
+</a>
+
+<br><br>
+
+<!-- HISTORY TABLE -->
+
+<table>
+
+    <tr>
+
+        <th>ID</th>
+
+        <th>URL</th>
+
+        <th>Prediction</th>
+
+        <th>Confidence</th>
+
+        <th>Risk</th>
+
+        <th>Time</th>
+
+    </tr>
+
+    {% for row in scans %}
+
+    <tr>
+
+        <td>
+            {{ row[0] }}
+        </td>
+
+        <td>
+            {{ row[1] }}
+        </td>
+
+        <td>
+
+            {% if row[2] == "Benign" %}
+
+                <span class="safe">
+                    {{ row[2] }}
+                </span>
+
+            {% elif row[2] == "Phishing" %}
+
+                <span class="warning">
+                    {{ row[2] }}
+                </span>
+
+            {% elif row[2] == "Malware" %}
+
+                <span class="danger">
+                    {{ row[2] }}
+                </span>
+
+            {% elif row[2] == "Defacement" %}
+
+                <span class="danger">
+                    {{ row[2] }}
+                </span>
+
+            {% endif %}
+
+        </td>
+
+        <td>
+
+            {{ row[3] }}%
+
+        </td>
+
+        <td>
+
+            {{ row[4] }}/100
+
+        </td>
+
+        <td>
+
+            {{ row[5] }}
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

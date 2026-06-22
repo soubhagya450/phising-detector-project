@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+
+        URL Security Scanner
+
+    </title>
+
+    <link rel="stylesheet"
+
+          href="{{ url_for('static',
+          filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <div class="logo">
+
+            🛡️ URL Security Scanner
+
+        </div>
+
+        <div>
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="/dashboard">
+                Dashboard
+            </a>
+
+        </div>
+
+    </nav>
+
+    <!-- CONTENT -->
+
+    <div class="container">
+
+        {% block content %}
+
+        {% endblock %}
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+
+            URL Security Scanner
+
+            |
+
+            AI Powered Phishing Detection
+
+            |
+
+            Flask + Logistic Regression
+
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

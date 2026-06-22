@@ -1,0 +1,10 @@
+Flask
+pandas
+numpy
+scikit-learn
+joblib
+tldextract
+python-whois
+reportlab
+requests
+python-whois
